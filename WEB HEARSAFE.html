@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta name="theme-color" content="#0b6e69">
+
+  <meta
+    name="description"
+    content="HearSafe - Hỗ trợ giao tiếp bằng chữ dành cho người khiếm thính."
+  >
+
+  <title>HearSafe – Giao tiếp bằng chữ</title>
+
+  <style>
+
+    /* =====================================================
+       MÀU SẮC CHÍNH
+    ===================================================== */
+
+    :root {
+      --nen: #f4f7f8;
+      --the: #ffffff;
+
+      --chu: #12202b;
+      --chu-phu: #526773;
+
+      --xanh: #0b6e69;
+      --xanh-dam: #07524f;
+      --xanh-nhat: #dff3f1;
+
+      --do: #b3261e;
+      --do-dam: #8f1d18;
+      --do-nhat: #fde8e6;
+
+      --tim: #6a4c93;
+      --tim-nhat: #eee8f5;
+
+      --vien: #b7c7ce;
+      --vang: #fff4cc;
+
+      --bo-tron: 14px;
+
+      --bong:
+        0 4px 16px rgba(18, 32, 43, 0.08);
+    }
+
+
+    /* =====================================================
+       CƠ BẢN
+    ===================================================== */
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+
+      background: var(--nen);
+      color: var(--chu);
+
+      font-family:
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        Arial,
+        sans-serif;
+
+      font-size: 18px;
+      line-height: 1.55;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+
+    /* =====================================================
+       KHUNG TRANG
+    ===================================================== */
+
+    .khung {
+      width: min(100% - 24px, 680px);
+
+      margin: 0 auto;
+
+      padding: 18px 0 40px;
+    }
+
+
+    /* =====================================================
+       LOGO HEARSAFE
+    ===================================================== */
+
+    .logo {
+      display: flex;
+
+      align-items: center;
+
+      margin-bottom: 12px;
+    }
+
+    .logo {
+  display: flex;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.logo-image {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: white;
+  border: 2px solid var(--xanh);
+  padding: 7px;
+  display: block;
+}
+
+
+    /* =====================================================
+       TIÊU ĐỀ
+    ===================================================== */
+
+    h1 {
+      margin: 8px 0 6px;
+
+      font-size:
+        clamp(1.9rem, 8vw, 2.7rem);
+
+      line-height: 1.1;
+    }
+
+    .gioi-thieu {
+      margin: 0;
+
+      color: var(--chu-phu);
+    }
+
+    .the-thong-tin {
+      margin-top: 16px;
+
+      padding: 12px 14px;
+
+      background: var(--xanh-nhat);
+
+      border-left:
+        5px solid var(--xanh);
+
+      border-radius: 8px;
+
+      font-size: 0.95rem;
+    }
+
+
+    /* =====================================================
+       BẢNG HIỂN THỊ CHỮ LỚN
+    ===================================================== */
+
+    .bang {
+      position: sticky;
+
+      top: 8px;
+
+      z-index: 10;
+
+      background: var(--the);
+
+      border:
+        3px solid var(--xanh);
+
+      border-radius: var(--bo-tron);
+
+      padding: 16px;
+
+      margin-bottom: 12px;
+
+      box-shadow: var(--bong);
+
+      max-height: 45vh;
+
+      overflow-y: auto;
+    }
+
+    .bang.khan-cap {
+      border-color: var(--do);
+
+      background: #fffafa;
+    }
+
+    .bang .nhan {
+      margin: 0 0 6px;
+
+      color: var(--chu-phu);
+
+      font-size: 0.9rem;
+
+      font-weight: 700;
+    }
+
+    .bang .noi-dung {
+      margin: 0;
+
+      font-size:
+        clamp(1.8rem, 8vw, 2.8rem);
+
+      font-weight: 800;
+
+      line-height: 1.2;
+
+      overflow-wrap: anywhere;
+    }
+
+    .trang-thai {
+      margin-top: 12px;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      gap: 10px;
+
+      color: var(--chu-phu);
+
+      font-size: 0.85rem;
+    }
+
+    .trang-thai-dot {
+      width: 10px;
+      height: 10px;
+
+      border-radius: 50%;
+
+      background: #2e9d65;
+
+      display: inline-block;
+
+      margin-right: 6px;
+    }
+
+
+    /* =====================================================
+       NÚT
+    ===================================================== */
+
+    .hang {
+      display: flex;
+
+      gap: 10px;
+
+      flex-wrap: wrap;
+
+      margin: 12px 0;
+    }
+
+    .hang > * {
+      flex: 1 1 180px;
+    }
+
+    .luoi {
+      display: grid;
+
+      grid-template-columns:
+        1fr 1fr;
+
+      gap: 10px;
+    }
+
+    button {
+      min-height: 58px;
+
+      padding: 11px 14px;
+
+      border:
+        2px solid var(--xanh);
+
+      border-radius: 12px;
+
+      background: var(--xanh-nhat);
+
+      color: var(--chu);
+
+      font-weight: 700;
+
+      display: inline-flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      text-align: center;
+
+      transition:
+        transform 0.08s ease,
+        background 0.15s ease;
+    }
+
+    button:hover {
+      background: #c9e9e6;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    button:focus-visible,
+    textarea:focus-visible,
+    input:focus-visible {
+      outline:
+        4px solid #1a73e8;
+
+      outline-offset: 2px;
+    }
+
+    .nut-chinh {
+      background: var(--xanh);
+
+      color: #fff;
+
+      border-color: var(--xanh);
+    }
+
+    .nut-chinh:hover {
+      background: var(--xanh-dam);
+    }
+
+    .nut-khan {
+      background: var(--do-nhat);
+
+      color: var(--do-dam);
+
+      border-color: var(--do);
+    }
+
+    .nut-khan:hover {
+      background: #f8cfcb;
+    }
+
+
+    /* =====================================================
+       CÁC KHỐI NỘI DUNG
+    ===================================================== */
+
+    section {
+      margin-top: 24px;
+
+      background: var(--the);
+
+      border-radius: var(--bo-tron);
+
+      padding: 18px;
+
+      box-shadow: var(--bong);
+    }
+
+    h2 {
+      margin: 0 0 6px;
+
+      font-size: 1.25rem;
+
+      line-height: 1.2;
+    }
+
+    .mo-ta {
+      margin: 0 0 14px;
+
+      color: var(--chu-phu);
+
+      font-size: 0.95rem;
+    }
+
+
+    /* =====================================================
+       Ô NHẬP
+    ===================================================== */
+
+    label {
+      display: block;
+
+      margin-bottom: 7px;
+
+      font-weight: 700;
+    }
+
+    textarea,
+    input[type="text"] {
+      width: 100%;
+
+      padding: 13px;
+
+      background: #fff;
+
+      color: var(--chu);
+
+      border:
+        2px solid var(--vien);
+
+      border-radius: 10px;
+
+      font-size: 1.1rem;
+    }
+
+    textarea {
+      min-height: 110px;
+
+      resize: vertical;
+    }
+
+    textarea:focus,
+    input[type="text"]:focus {
+      border-color: var(--xanh);
+    }
+
+
+    /* =====================================================
+       TRẢ LỜI
+    ===================================================== */
+
+    .bang-tra-loi {
+      margin-top: 14px;
+
+      background: var(--tim-nhat);
+
+      border:
+        3px solid var(--tim);
+
+      border-radius: 12px;
+
+      padding: 14px;
+    }
+
+    .bang-tra-loi .nhan {
+      margin: 0 0 5px;
+
+      color: var(--tim);
+
+      font-size: 0.9rem;
+
+      font-weight: 700;
+    }
+
+    .bang-tra-loi .noi-dung {
+      margin: 0;
+
+      font-size: 1.7rem;
+
+      font-weight: 800;
+
+      line-height: 1.25;
+
+      overflow-wrap: anywhere;
+    }
+
+
+    /* =====================================================
+       FOOTER
+    ===================================================== */
+
+    .chan-trang {
+      margin-top: 42px;
+
+      padding:
+        32px 18px 12px;
+
+      text-align: center;
+
+      color: var(--chu-phu);
+
+      border-top:
+        1px solid var(--vien);
+    }
+
+    .footer-logo {
+      display: flex;
+
+      justify-content: center;
+
+      margin-bottom: 10px;
+    }
+
+    .footer-logo img {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: white;
+  border: 2px solid var(--xanh);
+  padding: 6px;
+}
+    .footer-title {
+      margin: 4px 0;
+
+      color: var(--xanh);
+
+      font-size: 1.25rem;
+
+      font-weight: 800;
+    }
+
+    .footer-mo-ta {
+      max-width: 520px;
+
+      margin:
+        0 auto 18px;
+
+      font-size: 0.9rem;
+    }
+
+    .footer-thong-tin {
+      max-width: 560px;
+
+      margin: 0 auto;
+
+      padding: 18px 14px;
+
+      background: #fff;
+
+      border:
+        1px solid #d5dfe3;
+
+      border-radius: 12px;
+
+      box-shadow:
+        0 2px 10px rgba(18, 32, 43, 0.04);
+
+      font-size: 0.9rem;
+    }
+
+    .footer-thong-tin p {
+      margin: 7px 0;
+    }
+
+    .footer-nhan {
+      margin-bottom: 4px !important;
+
+      color: var(--xanh);
+
+      font-size: 0.75rem;
+
+      font-weight: 800;
+
+      letter-spacing: 2px;
+    }
+
+    .footer-bottom {
+      margin-top: 20px;
+
+      padding-top: 16px;
+
+      border-top:
+        1px solid #d5dfe3;
+
+      font-size: 0.78rem;
+    }
+
+
+    /* =====================================================
+       RESPONSIVE
+    ===================================================== */
+
+    @media (max-width: 500px) {
+
+      body {
+        font-size: 17px;
+      }
+
+      .khung {
+        width:
+          min(100% - 16px, 680px);
+
+        padding-top: 12px;
+      }
+
+      section {
+        padding: 14px;
+      }
+
+      .luoi {
+        grid-template-columns: 1fr;
+      }
+
+      .bang {
+        top: 4px;
+      }
+
+      .bang .noi-dung {
+        font-size:
+          clamp(1.7rem, 9vw, 2.4rem);
+      }
+
+      .logo-image {
+        width: 180px;
+      }
+    }
+
+
+    @media (prefers-reduced-motion: reduce) {
+
+      html {
+        scroll-behavior: auto;
+      }
+
+      button {
+        transition: none;
+      }
+    }
+
+  </style>
+</head>
+
+
+<body>
+
+<main class="khung">
+
+
+  <!-- =====================================================
+       LOGO + GIỚI THIỆU
+  ====================================================== -->
+
+  <header>
+
+    <div class="logo">
+
+      <!--
+        Đặt file "HEARSAFE Logo.png"
+        cùng thư mục với index.html
+      -->
+
+      <img
+        src="HEARSAFE Logo.png"
+        alt="Logo HearSafe"
+        class="logo-image"
+      >
+
+    </div>
+
+
+    <h1>Tôi bị khiếm thính</h1>
+
+    <p class="gioi-thieu">
+
+      Tôi không nghe và không nói được.
+      Xin vui lòng giao tiếp với tôi
+      bằng chữ trên màn hình này.
+
+      Cảm ơn bạn đã kiên nhẫn.
+
+    </p>
+
+
+    <div class="the-thong-tin">
+
+      💡 <strong>Cách sử dụng:</strong>
+
+      Chọn câu có sẵn hoặc tự gõ nội dung muốn nói.
+      Người đối diện có thể dùng phần
+      “Bạn trả lời tôi nhé”.
+
+    </div>
+
+  </header>
+
+
+  <!-- =====================================================
+       BẢNG HIỂN THỊ
+  ====================================================== -->
+
+  <section
+    id="bang"
+    class="bang"
+    aria-live="polite"
+    aria-atomic="true"
+  >
+
+    <p class="nhan">
+      Tôi muốn nói với bạn:
+    </p>
+
+
+    <p id="noiDung" class="noi-dung">
+
+      Xin chào!
+      Hãy chọn một nút bên dưới.
+
+    </p>
+
+
+    <div class="trang-thai">
+
+      <span>
+
+        <span class="trang-thai-dot"></span>
+
+        Sẵn sàng giao tiếp
+
+      </span>
+
+
+      <span id="demKyTu">
+        0 ký tự
+      </span>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================
+       NÚT ĐỌC TO + XÓA
+  ====================================================== -->
+
+  <div class="hang">
+
+    <button
+      type="button"
+      id="nutDocTo"
+      class="nut-chinh"
+    >
+      🔊 Đọc to
+    </button>
+
+
+    <button
+      type="button"
+      id="nutXoa"
+    >
+      🗑️ Xóa
+    </button>
+
+  </div>
+
+
+  <!-- =====================================================
+       CÂU GIAO TIẾP NHANH
+  ====================================================== -->
+
+  <section>
+
+    <h2>
+      💬 Chọn điều tôi cần
+    </h2>
+
+
+    <p class="mo-ta">
+
+      Chạm vào một nút để hiển thị câu chữ lớn.
+
+    </p>
+
+
+    <div class="luoi">
+
+      <button
+        type="button"
+        data-cau="Tôi muốn mua hàng. Xin chỉ vào món tôi cần hoặc viết giá ra cho tôi."
+      >
+        🛒 Mua hàng
+      </button>
+
+
+      <button
+        type="button"
+        data-cau="Tôi cần đi taxi. Xin cho tôi xem điểm đến trên bản đồ hoặc gõ địa chỉ vào máy này."
+      >
+        🚕 Đi taxi
+      </button>
+
+
+      <button
+        type="button"
+        data-cau="Xin chỉ đường giúp tôi hoặc viết địa chỉ ra cho tôi."
+      >
+        🧭 Hỏi đường
+      </button>
+
+
+      <button
+        type="button"
+        data-cau="Tôi muốn thanh toán. Xin cho tôi biết số tiền."
+      >
+        💳 Thanh toán
+      </button>
+
+
+      <button
+        type="button"
+        class="nut-khan"
+
+        data-cau="TÔI CẦN GIÚP ĐỠ GẤP! Xin gọi người thân hoặc cơ quan chức năng giúp tôi."
+
+        data-khan="1"
+      >
+        🚨 Cần giúp gấp
+      </button>
+
+
+      <button
+        type="button"
+        id="nutNguoiThan"
+      >
+        📞 Gọi người thân
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================
+       TỰ GÕ
+  ====================================================== -->
+
+  <section>
+
+    <h2>
+      ✍️ Hoặc tự gõ điều tôi muốn nói
+    </h2>
+
+
+    <p class="mo-ta">
+
+      Viết nội dung vào ô bên dưới
+      rồi nhấn “Hiển thị chữ lớn”.
+
+    </p>
+
+
+    <label for="oTuGo">
+      Nội dung
+    </label>
+
+
+    <textarea
+      id="oTuGo"
+      maxlength="300"
+      placeholder="Ví dụ: Cho tôi đến 12 đường Lê Lợi."
+    ></textarea>
+
+
+    <div class="trang-thai">
+
+      <span></span>
+
+      <span id="demNhap">
+        0/300
+      </span>
+
+    </div>
+
+
+    <div class="hang">
+
+      <button
+        type="button"
+        id="nutHienThi"
+        class="nut-chinh"
+      >
+        📢 Hiển thị chữ lớn
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================
+       NGƯỜI ĐỐI DIỆN TRẢ LỜI
+  ====================================================== -->
+
+  <section>
+
+    <h2>
+      🗣️ Bạn trả lời tôi nhé
+    </h2>
+
+
+    <p class="mo-ta">
+
+      Người đối diện có thể chạm vào câu trả lời nhanh
+      hoặc tự viết câu trả lời.
+
+    </p>
+
+
+    <div class="luoi">
+
+      <button
+        type="button"
+        data-tra="Có"
+      >
+        ✅ Có
+      </button>
+
+
+      <button
+        type="button"
+        data-tra="Không"
+      >
+        ❌ Không
+      </button>
+
+
+      <button
+        type="button"
+        data-tra="Xin chờ một chút."
+      >
+        ⏳ Chờ một chút
+      </button>
+
+
+      <button
+        type="button"
+        data-tra="Xin cho tôi biết bạn cần gì, hãy viết ra hoặc chỉ vào."
+      >
+        ✍️ Bạn cần gì?
+      </button>
+
+    </div>
+
+
+    <div class="hang">
+
+      <input
+        type="text"
+        id="oTraLoi"
+        maxlength="200"
+        placeholder="Hoặc gõ câu trả lời..."
+        aria-label="Gõ câu trả lời"
+      >
+
+
+      <button
+        type="button"
+        id="nutTraLoi"
+        class="nut-chinh"
+      >
+        Hiển thị
+      </button>
+
+    </div>
+
+
+    <div
+      class="bang-tra-loi"
+      aria-live="polite"
+      aria-atomic="true"
+    >
+
+      <p class="nhan">
+        Câu trả lời của bạn:
+      </p>
+
+
+      <p
+        id="noiDungTraLoi"
+        class="noi-dung"
+      >
+        …
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================
+       LƯU Ý
+  ====================================================== -->
+
+  <div class="luu-y">
+
+    <strong>🔒 Quyền riêng tư:</strong>
+
+    Trang này chỉ hỗ trợ giao tiếp trên thiết bị.
+    Không lưu nội dung bạn nhập vào máy chủ.
+
+  </div>
+
+
+  <!-- =====================================================
+       FOOTER / THÔNG TIN DỰ ÁN
+  ====================================================== -->
+
+  <footer class="chan-trang">
+
+
+    <!-- Logo lần 2 -->
+
+    <div class="footer-logo">
+
+      <img
+        src="HEARSAFE Logo.png"
+        alt="HearSafe"
+      >
+
+    </div>
+
+
+    <div class="footer-title">
+      HearSafe
+    </div>
+
+
+    <p class="footer-mo-ta">
+
+      Assistive communication & emergency support
+      for people with hearing impairment.
+
+    </p>
+
+
+    <div class="footer-thong-tin">
+
+
+      <p class="footer-nhan">
+        A STUDENT PROJECT
+      </p>
+
+
+      <p>
+        <strong>
+          From Di An High School's Students
+        </strong>
+      </p>
+
+
+      <p>
+        A student-led project developed for
+        innovation and social impact.
+      </p>
+
+
+      <p>
+        📍 Di An, Vietnam
+      </p>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+      <p>
+        <strong>HearSafe Student Project Team</strong>
+      </p>
+
+
+      <p>
+        Designed & developed by students
+      </p>
+
+
+      <p>
+        © 2026 HearSafe · All rights reserved.
+      </p>
+
+    </div>
+
+  </footer>
+
+
+</main>
+
+
+
+<script>
+
+"use strict";
+
+
+/* =====================================================
+   CẤU HÌNH
+===================================================== */
+
+
+/*
+ * Nếu muốn nút "Gọi người thân" gọi số điện thoại,
+ * điền số vào giữa dấu ngoặc kép.
+ *
+ * Ví dụ:
+ *
+ * const SO_NGUOI_THAN = "0901234567";
+ *
+ * Không đưa số cá nhân lên website công khai.
+ */
+
+const SO_NGUOI_THAN = "";
+
+
+
+/* =====================================================
+   LẤY PHẦN TỬ
+===================================================== */
+
+const bang =
+  document.getElementById("bang");
+
+const noiDung =
+  document.getElementById("noiDung");
+
+const oTuGo =
+  document.getElementById("oTuGo");
+
+const oTraLoi =
+  document.getElementById("oTraLoi");
+
+const noiDungTraLoi =
+  document.getElementById("noiDungTraLoi");
+
+const demKyTu =
+  document.getElementById("demKyTu");
+
+const demNhap =
+  document.getElementById("demNhap");
+
+
+
+/* =====================================================
+   HIỂN THỊ CÂU
+===================================================== */
+
+function hienThi(chu, khanCap = false) {
+
+  chu = String(chu).trim();
+
+
+  if (chu === "") {
+    return;
+  }
+
+
+  noiDung.textContent =
+    chu;
+
+
+  if (khanCap) {
+
+    bang.classList.add("khan-cap");
+
+  } else {
+
+    bang.classList.remove("khan-cap");
+
+  }
+
+
+  demKyTu.textContent =
+    chu.length + " ký tự";
+
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+}
+
+
+
+/* =====================================================
+   CÁC NÚT GIAO TIẾP NHANH
+===================================================== */
+
+const cacNutCau =
+  document.querySelectorAll("[data-cau]");
+
+
+cacNutCau.forEach(function(nut) {
+
+  nut.addEventListener("click", function() {
+
+    const cau =
+      this.getAttribute("data-cau");
+
+    const khanCap =
+      this.getAttribute("data-khan") === "1";
+
+    hienThi(
+      cau,
+      khanCap
+    );
+
+  });
+
+});
+
+
+
+/* =====================================================
+   GỌI NGƯỜI THÂN
+===================================================== */
+
+document
+  .getElementById("nutNguoiThan")
+  .addEventListener("click", function() {
+
+    const cau =
+      "Xin gọi giúp người thân của tôi. Tôi không nghe và không nói được.";
+
+    hienThi(cau);
+
+
+    if (
+      SO_NGUOI_THAN.trim() !== ""
+    ) {
+
+      const xacNhan =
+        window.confirm(
+          "Bạn có muốn gọi người thân không?"
+        );
+
+
+      if (xacNhan) {
+
+        window.location.href =
+          "tel:" +
+          SO_NGUOI_THAN.trim();
+
+      }
+
+    }
+
+  });
+
+
+
+/* =====================================================
+   TỰ GÕ
+===================================================== */
+
+document
+  .getElementById("nutHienThi")
+  .addEventListener("click", function() {
+
+    const chu =
+      oTuGo.value.trim();
+
+
+    if (chu === "") {
+
+      alert(
+        "Bạn chưa nhập nội dung."
+      );
+
+      oTuGo.focus();
+
+      return;
+
+    }
+
+
+    hienThi(chu);
+
+  });
+
+
+
+/* =====================================================
+   XÓA
+===================================================== */
+
+document
+  .getElementById("nutXoa")
+  .addEventListener("click", function() {
+
+    noiDung.textContent =
+      "Xin chào! Hãy chọn một nút bên dưới.";
+
+    bang.classList.remove(
+      "khan-cap"
+    );
+
+    demKyTu.textContent =
+      "0 ký tự";
+
+    oTuGo.value = "";
+
+    demNhap.textContent =
+      "0/300";
+
+    oTuGo.focus();
+
+  });
+
+
+
+/* =====================================================
+   ĐẾM KÝ TỰ
+===================================================== */
+
+oTuGo.addEventListener(
+  "input",
+  function() {
+
+    demNhap.textContent =
+      this.value.length +
+      "/300";
+
+  }
+);
+
+
+
+/* =====================================================
+   ĐỌC TO
+===================================================== */
+
+const nutDocTo =
+  document.getElementById("nutDocTo");
+
+
+if (
+  !("speechSynthesis" in window)
+) {
+
+  nutDocTo.style.display =
+    "none";
+
+} else {
+
+  nutDocTo.addEventListener(
+    "click",
+    function() {
+
+      const chu =
+        noiDung.textContent.trim();
+
+
+      if (!chu) {
+        return;
+      }
+
+
+      window.speechSynthesis.cancel();
+
+
+      const phat =
+        new SpeechSynthesisUtterance(
+          chu
+        );
+
+
+      phat.lang =
+        "vi-VN";
+
+      phat.rate =
+        0.95;
+
+      phat.pitch =
+        1;
+
+
+      window.speechSynthesis.speak(
+        phat
+      );
+
+    }
+  );
+
+}
+
+
+
+/* =====================================================
+   NGƯỜI ĐỐI DIỆN TRẢ LỜI
+===================================================== */
+
+const cacNutTra =
+  document.querySelectorAll(
+    "[data-tra]"
+  );
+
+
+cacNutTra.forEach(function(nut) {
+
+  nut.addEventListener(
+    "click",
+    function() {
+
+      noiDungTraLoi.textContent =
+        this.getAttribute(
+          "data-tra"
+        );
+
+    }
+  );
+
+});
+
+
+
+/* =====================================================
+   TRẢ LỜI TỰ GÕ
+===================================================== */
+
+document
+  .getElementById("nutTraLoi")
+  .addEventListener("click", function() {
+
+    const chu =
+      oTraLoi.value.trim();
+
+
+    if (chu === "") {
+
+      oTraLoi.focus();
+
+      return;
+
+    }
+
+
+    noiDungTraLoi.textContent =
+      chu;
+
+
+    oTraLoi.value =
+      "";
+
+  });
+
+
+
+/* =====================================================
+   ENTER ĐỂ HIỂN THỊ CÂU TRẢ LỜI
+===================================================== */
+
+oTraLoi.addEventListener(
+  "keydown",
+  function(event) {
+
+    if (
+      event.key === "Enter"
+    ) {
+
+      event.preventDefault();
+
+      document
+        .getElementById(
+          "nutTraLoi"
+        )
+        .click();
+
+    }
+
+  }
+);
+
+
+
+/* =====================================================
+   ESCAPE
+===================================================== */
+
+document.addEventListener(
+  "keydown",
+  function(event) {
+
+    if (
+      event.key === "Escape"
+    ) {
+
+      bang.classList.remove(
+        "khan-cap"
+      );
+
+    }
+
+  }
+);
+
+</script>
+
+</body>
+</html>
